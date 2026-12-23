@@ -1,59 +1,57 @@
 # SmartCity
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.4.
+Citizen issue reporting for municipalities. Residents pin a problem on a map, the report goes to the responsible department and field crew, and everyone tracks it until it is fixed.
 
-## Development server
+**Live demo:** https://graduation-ptoject.vercel.app
 
-To start a local development server, run:
+Graduation project, built with Angular 21 and TypeScript.
+
+<!-- Add 1-2 screenshots here: docs/home.png, docs/dashboard.png -->
+
+## What it does
+
+- Citizens drop a report on a map with a photo and a short description: pothole, broken streetlight, waste.
+- Each report is routed to the responsible department and the nearest available crew.
+- Crews update the status as they work, and the citizen follows every step from submitted to resolved.
+- A notification closes the loop when the fix is done.
+
+## Areas
+
+The app is split by role under `src/app/features`:
+
+| Area | Who uses it |
+| --- | --- |
+| `public` | citizens: submit a report, follow their own reports |
+| `worker` | field crews and the jobs assigned to them |
+| `authority` | the department side: reports, crews, assignment |
+| `admin` | platform administration |
+
+## Tech
+
+- Angular 21, TypeScript, standalone components
+- Tailwind CSS
+- Leaflet for the map
+- ngx-toastr, Font Awesome
+- Vitest for unit tests
+
+The front end talks to an ASP.NET Web API (`/api`), and a separate AI service is proxied at `/ai-api` during development. Both targets are set in `proxy.conf.json`.
+
+## Run locally
 
 ```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The app runs on `http://localhost:4200`. The dev server proxies `/api` and `/ai-api` as configured in `proxy.conf.json`, so a reachable backend is needed for live data.
 
-## Code scaffolding
+## Structure
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
 ```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
+src/app/
+  core/       singletons, guards, interceptors
+  features/   auth, public, worker, authority, admin
+  i18n/       translation files and helpers
+  layouts/    shell layouts per area
+  shared/     reusable components, pipes, directives
 ```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
